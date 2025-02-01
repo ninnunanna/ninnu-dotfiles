@@ -2,13 +2,8 @@ vim.g.mapleader = " "
 
 local keymap = vim.keymap
 
--- ----------插入模式----------
-keymap.set("i", "jkl", "<ESC>")
-keymap.set("i", "jlk", "<ESC>")
-keymap.set("i", "kjl", "<ESC>")
-keymap.set("i", "klj", "<ESC>")
-keymap.set("i", "ljk", "<ESC>")
-keymap.set("i", "lkj", "<ESC>")
+-- ----------插入模式-----------
+keymap.set("i", "jj", "<ESC>")
 
 -- ----------视觉模式----------
 keymap.set("v", "J", ":m '>+1<CR>gv=gv")
@@ -28,3 +23,17 @@ keymap.set("n", "<C-k>", "<C-w>k", opts)
 keymap.set("n", "<C-l>", "<C-w>l", opts)
 
 
+
+
+
+
+-- --------------------plugins--------------------
+
+-- ----------telescope----------
+keymap.set("n", "<leader>ff", ":Telescope find_files<cr>")
+-- keymap.set("n", "<leader>fg", ":Telescope live grep"<cr>")
+-- keymap.set("n", "<leader>fb", ":Telescope buffers"<cr>")
+-- keymap.set("n", "<leader>fh", ":Telescope help tags"<cr>")
+
+-- ----------nvim.tree----------
+keymap.set("n", "<leader>t", ":NvimTreeFindFileToggle<cr>")
