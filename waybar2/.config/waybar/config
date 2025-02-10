@@ -21,6 +21,7 @@
     ],
 
     "modules-center": [
+        "custom/cava",
     ],
 
     "modules-right": [
@@ -122,6 +123,7 @@
 
 
     "clock": {
+        "interval": 1,
         "format": "\uf017   {:%H:%M:%S}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
         "format-alt": "\uf133  {:%Y-%m-%d}"
@@ -258,7 +260,13 @@
         "tooltip" : false,
         "on-click": "tofi-drun | xargs hyprctl dispatch exec --",
         "on-click-right": "exec wlogout -p layer-shell"
-    }
+    },
 
+
+    "custom/cava": {
+        "format": "{}",
+        "exec": "cava",
+        "interval": 1,
+    }
 
 }

@@ -1,0 +1,8 @@
+[general]
+bars = 20          # 根据你的屏幕宽度调整
+[output]
+method = raw
+channels = mono
+raw_target = /dev/stdout
+data_format = ascii
+ascii_max_range = 7
