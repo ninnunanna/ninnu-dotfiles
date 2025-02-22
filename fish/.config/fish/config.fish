@@ -3,7 +3,7 @@ if status is-interactive
     abbr -a r ranger
     abbr -a j joshuto
     abbr -a n nvim
-    abbr -a pm sudo pacman -Syyu
+    abbr -a pm sudo pacman -Syu
     abbr -a c clear
     abbr -a py source $HOME/project/python/python/bin/activate.fish
     abbr -a t tmux
