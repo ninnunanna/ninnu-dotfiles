@@ -68,7 +68,7 @@
     },
 
     "custom/launcher": {
-        "format": " ",
+        "format": "󰣇 ",
         "tooltip": false,
         "on-click": "tofi-drun | xargs hyprctl dispatch exec --",
         "on-click-right": "exec wlogout -p layer-shell"
