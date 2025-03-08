@@ -4,6 +4,7 @@ adobe-source-code-pro-fonts
 adwaita-cursors
 adwaita-icon-theme
 adwaita-icon-theme-legacy
+alacritty
 alsa-card-profiles
 alsa-lib
 alsa-topology-conf
@@ -438,6 +439,7 @@ neofetch
 neovim
 nettle
 networkmanager
+niri
 node-gyp
 nodejs
 nodejs-nopt
@@ -624,6 +626,7 @@ xdg-user-dirs-gtk
 xdg-utils
 xf86-video-amdgpu
 xkeyboard-config
+xmcl
 xorg-fonts-encodings
 xorg-server-common
 xorg-setxkbmap
@@ -637,7 +640,6 @@ xorgproto
 xvidcore
 xxhash
 xz
-yarn
 yay
 yyjson
 zeromq
