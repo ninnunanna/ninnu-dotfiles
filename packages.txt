@@ -144,6 +144,7 @@ hyprland-qt-support
 hyprland-qtutils
 hyprlang
 hyprlock
+hyprpaper
 hyprutils
 hyprwayland-scanner
 iana-etc
@@ -577,6 +578,7 @@ xorgproto
 xvidcore
 xxhash
 xz
+yarn
 zeromq
 zimg
 zix

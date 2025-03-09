@@ -7,5 +7,7 @@ if status is-interactive
     abbr -a c clear
     abbr -a py source $HOME/project/python/python/bin/activate.fish
     abbr -a t tmux
+
+    set -g fish_key_bindings fish_vi_key_bindings
 end
 
