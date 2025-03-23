@@ -9,7 +9,7 @@ if status is-interactive
     abbr -a t tmux
     abbr -a gs git status
     abbr -a gb git branch
-    abbr -a gl git log
+    abbr -a gl git log --oneline --graph --decorate --all
 
     set -g fish_key_bindings fish_vi_key_bindings
 end
