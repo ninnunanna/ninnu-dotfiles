@@ -8,6 +8,8 @@ if status is-interactive
     abbr -a py source $HOME/project/python/python/bin/activate.fish
     abbr -a t tmux
     abbr -a gs git status
+    abbr -a gb git branch
+    abbr -a gl git log
 
     set -g fish_key_bindings fish_vi_key_bindings
 end
