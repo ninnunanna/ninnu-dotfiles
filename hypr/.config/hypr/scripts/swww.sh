@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+# 配置区 (用户可自行修改这些变量)
+source $HOME/.config/hypr/configs/wallpaper.conf
+# 生成格式匹配参数
+find_args=()
+for ext in "${EXTENSIONS[@]}"; do
+    find_args+=(-iname "*.$ext" -o)
+done
+find_args=("${find_args[@]::${#find_args[@]}-1}")  # 移除最后一个 -o
+
+# 通过Wofi选择模式
+mode=$(printf "固定壁纸\n随机壁纸" | wofi -d -p "选择壁纸模式:")
+
+case $mode in
+    "固定壁纸")
+        swayimg -f -r $WALLPAPER_DIR -g --config=keys.gallery.Return="exec $HOME/.config/hypr/scripts/kill_swww.sh;exec swww img % --transition-type any;exit"
+        ;;
+
+    "随机壁纸")
+        # 杀死之前的随机进程
+        if [[ -f /tmp/swww_random.pid ]]; then
+            kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
+            rm /tmp/swww_random.pid
+        fi
+
+        # 启动随机轮换进程
+        (
+            while true; do
+                # 随机选择壁纸
+                random_wallpaper=$(find "$WALLPAPER_DIR" -type f \( "${find_args[@]}" \) | shuf -n 1)
+                
+                if [[ -n $random_wallpaper ]]; then
+                    swww img "$random_wallpaper" --transition-type any
+                    sleep $INTERVAL
+                else
+                    notify-send "壁纸错误" "未找到可用壁纸！"
+                    exit 1
+                fi
+            done
+        ) &
+
+        # 记录进程PID
+        echo $! > /tmp/swww_random.pid
+        notify-send "随机壁纸已启用" "轮换间隔: $INTERVAL 秒"
+        ;;
+esac

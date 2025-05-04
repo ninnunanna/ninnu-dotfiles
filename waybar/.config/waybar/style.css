@@ -17,6 +17,7 @@ window#waybar.hidden {
     opacity: 0.2;
 }
 /*#custom-launcher,*/
+#cava,
 #clock,
 #cpu,
 #memory,
@@ -41,7 +42,7 @@ window#waybar.hidden {
 
 #workspaces {
     padding: 3px;
-  	background: rgba(50, 50, 50, 0.6);
+  	background: rgba(31, 31, 31, 0.6);
   	transition: none;
 
     font-size: 12px;
@@ -102,7 +103,7 @@ window#waybar.hidden {
 }
 
 #memory {
-    background-color: #FFEAAA;
+    background-color: #F0EAFA;
     color: #000000;
 }
 
@@ -136,4 +137,11 @@ window#waybar.hidden {
     background-color: rgba(100, 100, 100, 0.0);
     color: #a4e4fe;
     font-weight: 800;
+}
+
+#custom-cava {
+    margin-top: 6px;
+    padding: 0 15px;
+    color: pink;
+    background-color: rgba(31, 31, 31, 0.6);
 }

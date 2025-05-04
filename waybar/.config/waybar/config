@@ -3,7 +3,7 @@
     "position": "top", 
     "height": 36, 
     "spacing": 6,
-    "modules-left": ["custom/launcher", "hyprland/workspaces" ],
+    "modules-left": ["custom/launcher", "hyprland/workspaces", "custom/cava" ],
     "modules-center": ["clock"],
     "modules-right": ["tray", "network", "temperature", "cpu", "memory", "pulseaudio"],
     "hyprland/workspaces": {
@@ -71,7 +71,8 @@
         "format": "󰣇 ",
         "tooltip": false,
         "on-click": "wofi --show drun | xargs hyprctl dispatch exec --",
-        "on-click-right": "exec wlogout -p layer-shell"
+        "on-click-right": "exec wlogout --protocol layer-shell -b 5",
+        "on-click-middle": "exec $HOME/.config/hypr/scripts/swww.sh",
     },
 
     "wireplumber": {
@@ -79,6 +80,11 @@
         "format-muted": " Mute",
         "on-click": "pavucontrol -t 3",
         "format-icons": ["", "", "󰕾", ""], 
+    },
+
+    "custom/cava": {
+	    "exec": "$HOME/.config/waybar/scripts/WaybarCava.sh | lolcat",
+	    "format": "{}"
     },
       
 }
