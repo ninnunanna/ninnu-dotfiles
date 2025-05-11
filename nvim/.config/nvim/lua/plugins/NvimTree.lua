@@ -1,4 +1,7 @@
 return {
+  keys = {
+    {"<leader>t", ":NvimTreeFindFileToggle<cr>" },
+  },
   "nvim-tree/nvim-tree.lua",
   version = "*",
   lazy = false,

@@ -10,7 +10,7 @@ done
 find_args=("${find_args[@]::${#find_args[@]}-1}")  # 移除最后一个 -o
 
 # 通过Wofi选择模式
-mode=$(printf "固定壁纸\n随机壁纸" | wofi -d -p "选择壁纸模式:")
+mode=$(printf "固定壁纸\n随机壁纸\nbing壁纸" | wofi -d -p "选择壁纸模式:")
 
 case $mode in
     "固定壁纸")
@@ -44,4 +44,15 @@ case $mode in
         echo $! > /tmp/swww_random.pid
         notify-send "随机壁纸已启用" "轮换间隔: $INTERVAL 秒"
         ;;
+    "bing壁纸")
+        # 杀死之前的随机进程
+        if [[ -f /tmp/swww_random.pid ]]; then
+            kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
+            rm /tmp/swww_random.pid
+        fi
+
+        source $HOME/.config/hypr/scripts/bing_wallpaper.sh
+        files=( $HOME/Pictures/bing_images/* )
+        swww img ${files[-1]}  --transition-type any
+
 esac
