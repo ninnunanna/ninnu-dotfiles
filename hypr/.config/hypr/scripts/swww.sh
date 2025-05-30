@@ -14,7 +14,13 @@ mode=$(printf "固定壁纸\n随机壁纸\nbing壁纸" | wofi -d -p "选择壁�
 
 case $mode in
     "固定壁纸")
-        swayimg -f -r $WALLPAPER_DIR -g --config=keys.gallery.Return="exec $HOME/.config/hypr/scripts/kill_swww.sh;exec swww img % --transition-type any;exit"
+         # 杀死之前的随机进程
+        if [[ -f /tmp/swww_random.pid ]]; then
+            kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
+            rm /tmp/swww_random.pid
+        fi
+
+        swayimg -f -r $WALLPAPER_DIR -g --config=keys.gallery.Return="exec swww img % --transition-type any;exit"
         ;;
 
     "随机壁纸")
