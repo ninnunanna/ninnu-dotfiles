@@ -10,12 +10,20 @@ done
 find_args=("${find_args[@]::${#find_args[@]}-1}")  # 移除最后一个 -o
 
 if [ $1 ]; then
-  if [ "$1" == "s" ]; then
+  if [ "$1" == "f" ]; then
     mode="fixed"
   elif [ "$1" == "r" ]; then
     mode="random"
   elif [ "$1" == "b" ]; then
     mode="bing"
+  elif [ "$1" == "k" ]; then
+    # 杀死之前的随机进程
+    if [[ -f /tmp/swww_random.pid ]]; then
+      kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
+      rm /tmp/swww_random.pid
+    fi
+    echo "随机进程已kill"
+    exit
   fi
 else
   # 通过Wofi选择模式
@@ -25,21 +33,15 @@ fi
 
 case $mode in
     "fixed")
-         # 杀死之前的随机进程
-        if [[ -f /tmp/swww_random.pid ]]; then
-            kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
-            rm /tmp/swww_random.pid
-        fi
+        # 杀死之前的随机进程
+        $0 k
 
         swayimg -f -r $WALLPAPER_DIR -g --config=keys.gallery.Return="exec swww img % --transition-type any;exit"
         ;;
 
     "random")
         # 杀死之前的随机进程
-        if [[ -f /tmp/swww_random.pid ]]; then
-            kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
-            rm /tmp/swww_random.pid
-        fi
+        $0 k
 
         # 启动随机轮换进程
         (
@@ -47,7 +49,7 @@ case $mode in
                 # 随机选择壁纸
                 random_wallpaper=$(find "$WALLPAPER_DIR" -type f \( "${find_args[@]}" \) | shuf -n 1)
                 
-                if [ -n $random_wallpaper ]]; then
+                if [[ -n $random_wallpaper ]]; then
                     swww img "$random_wallpaper" --transition-type any
                     sleep $INTERVAL
                 else
@@ -63,10 +65,7 @@ case $mode in
         ;;
     "bing")
         # 杀死之前的随机进程
-        if [[ -f /tmp/swww_random.pid ]]; then
-            kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
-            rm /tmp/swww_random.pid
-        fi
+        $0 k
 
         source $HOME/.config/hypr/scripts/bing_wallpaper.sh
         files=( $HOME/Pictures/bing_images/* )
