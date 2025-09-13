@@ -16,8 +16,11 @@ if [ $1 ]; then
     mode="random"
   elif [ "$1" == "b" ]; then
     mode="bing"
+  elif [ "$1" == "v" ]; then
+    mode="video"
   elif [ "$1" == "k" ]; then
     # 杀死之前的随机进程
+    pkill mpvpaper
     if [[ -f /tmp/swww_random.pid ]]; then
       kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
       rm /tmp/swww_random.pid
@@ -27,7 +30,7 @@ if [ $1 ]; then
   fi
 else
   # 通过Wofi选择模式
-  mode=$(printf "fixed\nrandom\nbing" | wofi -d -p "选择壁纸模式:")
+  mode=$(printf "fixed\nrandom\nbing\nvideo" | wofi -d -p "选择壁纸模式:")
 fi
 
 
@@ -63,6 +66,7 @@ case $mode in
         echo $! > /tmp/swww_random.pid
         notify-send "随机壁纸已启用" "轮换间隔: $INTERVAL 秒"
         ;;
+
     "bing")
         # 杀死之前的随机进程
         $0 k
@@ -70,5 +74,9 @@ case $mode in
         source $HOME/.config/hypr/scripts/bing_wallpaper.sh
         files=( $HOME/Pictures/bing_images/* )
         swww img ${files[-1]}  --transition-type any
+        ;;
+    "video")
+        $0 k 
+        mpvpaper -vs -o '--loop --no-audio video-sync=display-vdrop hwdec=auto panscan=1.0' '*' '/home/xy/Pictures/wpp/3533272074/芙宁娜furina.mp4' -f
 
 esac
