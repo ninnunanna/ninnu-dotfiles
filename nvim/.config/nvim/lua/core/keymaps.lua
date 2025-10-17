@@ -22,4 +22,7 @@ vim.keymap.set("n", "<Leader>s", "<C-w>s", opt)
 vim.keymap.set("n", "<Leader>p", "<C-o>", opt)
 vim.keymap.set("n", "<Leader>n", "<C-i>", opt)
 
-
+-- 普通模式下格式化当前缓冲区
+vim.keymap.set('n', '<leader>f', function()
+  vim.lsp.buf.format({ async = true })
+end, { desc = 'Format current buffer' })
