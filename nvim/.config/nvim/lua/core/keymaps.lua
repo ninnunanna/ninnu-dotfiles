@@ -21,6 +21,12 @@ vim.keymap.set("n", "<Leader>v", "<C-w>v", opt)
 vim.keymap.set("n", "<Leader>s", "<C-w>s", opt)
 vim.keymap.set("n", "<Leader>p", "<C-o>", opt)
 vim.keymap.set("n", "<Leader>n", "<C-i>", opt)
+vim.keymap.set("n", ";", ":")
+
+-- Tabs
+vim.keymap.set('n', 'tn', ':tabnew<CR>', { desc = 'New tab' })
+vim.keymap.set('n', 'tj', ':tabnext<CR>', { desc = 'Previous tab' })
+vim.keymap.set('n', 'tk', ':tabprevious<CR>', { desc = 'Next tab' })
 
 -- 普通模式下格式化当前缓冲区
 vim.keymap.set('n', '<leader>f', function()
