@@ -21,9 +21,9 @@ if [ $1 ]; then
   elif [ "$1" == "k" ]; then
     # 杀死之前的随机进程
     pkill mpvpaper
-    if [[ -f /tmp/swww_random.pid ]]; then
-      kill -9 "$(cat /tmp/swww_random.pid)" 2>/dev/null
-      rm /tmp/swww_random.pid
+    if [[ -f /tmp/awww_random.pid ]]; then
+      kill -9 "$(cat /tmp/awww_random.pid)" 2>/dev/null
+      rm /tmp/awww_random.pid
     fi
     echo "随机进程已kill"
     exit
@@ -39,7 +39,7 @@ case $mode in
         # 杀死之前的随机进程
         $0 k
 
-        swayimg -f -r $WALLPAPER_DIR -g --config=keys.gallery.Return="exec swww img % --transition-type any;exit"
+        swayimg -f -r $WALLPAPER_DIR -g --config=keys.gallery.Return="exec awww img % --transition-type any;exit"
         ;;
 
     "random")
@@ -53,7 +53,7 @@ case $mode in
                 random_wallpaper=$(find "$WALLPAPER_DIR" -type f \( "${find_args[@]}" \) | shuf -n 1)
                 
                 if [[ -n $random_wallpaper ]]; then
-                    swww img "$random_wallpaper" --transition-type any
+                    awww img "$random_wallpaper" --transition-type any
                     sleep $INTERVAL
                 else
                     notify-send "壁纸错误" "未找到可用壁纸！"
@@ -63,7 +63,7 @@ case $mode in
         ) &
 
         # 记录进程PID
-        echo $! > /tmp/swww_random.pid
+        echo $! > /tmp/awww_random.pid
         notify-send "随机壁纸已启用" "轮换间隔: $INTERVAL 秒"
         ;;
 
@@ -73,7 +73,7 @@ case $mode in
 
         source $HOME/.config/hypr/scripts/bing_wallpaper.sh
         files=( $HOME/Pictures/bing_images/* )
-        swww img ${files[-1]}  --transition-type any
+        awww img ${files[-1]}  --transition-type any
         ;;
     "video")
         $0 k 
