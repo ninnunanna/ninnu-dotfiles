@@ -265,8 +265,7 @@
 
     "custom/cava": {
         "format": "{}",
-        "exec": "cava",
-        "interval": 1,
+	      "exec": "$HOME/.config/waybar/scripts/WaybarCava.sh",
     }
 
 }
