@@ -27,7 +27,7 @@ return {
 				end, opts)
 
 				-- 如果客户端支持文档格式化，设置自动格式化
-				if client.supports_method("textDocument/formatting") then
+				if client:supports_method("textDocument/formatting") then
 					-- 保存时自动格式化（可选，根据个人喜好）
 					vim.api.nvim_create_autocmd("BufWritePre", {
 						buffer = bufnr,
