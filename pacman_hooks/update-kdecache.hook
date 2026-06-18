@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Exec = /usr/bin/env XDG_MENU_PREFIX=arch- kbuildsycoca6 --noincremental
+When = PostTransaction
