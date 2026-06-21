@@ -33,13 +33,25 @@ else
   mode=$(printf "fixed\nrandom\nbing\nvideo" | wofi -d -p "选择壁纸模式:")
 fi
 
+config_file="/tmp/swayimg_wallpaper_choose_config"
+cat >"$config_file" <<EOF
+function choice_picture()
+  local image = swayimg.gallery.get_image()
+  os.execute(string.format("awww img %s --transition-type any", image.path))
+  swayimg.exit(0)
+end
+
+swayimg.gallery.on_mouse("MouseRight", choice_picture)
+swayimg.gallery.on_mouse("MouseLeft", choice_picture)
+swayimg.gallery.on_key("return", choice_picture)
+EOF
 
 case $mode in
     "fixed")
         # 杀死之前的随机进程
         $0 k
 
-        swayimg -f -r $WALLPAPER_DIR -g --config=keys.gallery.Return="exec awww img % --transition-type any;exit"
+        swayimg $WALLPAPER_DIR -F -g --config=$config_file
         ;;
 
     "random")
@@ -77,6 +89,6 @@ case $mode in
         ;;
     "video")
         $0 k 
-        mpvpaper -vs -o '--loop --no-audio video-sync=display-vdrop hwdec=auto panscan=1.0' '*' '/home/xy/Pictures/wpp/3533272074/芙宁娜furina.mp4' -f
+        mpvpaper -vs -o '--loop --no-audio video-sync=display-vdrop hwdec=auto panscan=1.0' '*' '~/Pictures/wallpaper/wallpaper_vid/furina1.mp4' -f
 
 esac

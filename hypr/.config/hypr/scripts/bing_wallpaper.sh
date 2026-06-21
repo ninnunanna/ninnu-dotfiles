@@ -6,7 +6,7 @@
 # 配置参数
 BASE_URL="https://www.bing.com"
 API_URL="${BASE_URL}/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN"
-SAVE_DIR="${HOME}/Pictures/bing_images"  # 图片保存目录
+SAVE_DIR="${HOME}/Pictures/wallpaper/bing_images"  # 图片保存目录
 USER_AGENT="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.81 Safari/537.36"
 
 # 检查依赖项
