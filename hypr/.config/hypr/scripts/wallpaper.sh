@@ -84,7 +84,7 @@ case $mode in
         $0 k
 
         source $HOME/.config/hypr/scripts/bing_wallpaper.sh
-        files=( $HOME/Pictures/bing_images/* )
+        files=( $SAVE_DIR/* )
         awww img ${files[-1]}  --transition-type any
         ;;
     "video")
