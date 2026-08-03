@@ -6,7 +6,7 @@ return {
 			  { "<leader>fr", ":Telescope resume<CR>", desc = "resume" },
 			  { "<leader>fo", ":Telescope oldfiles<CR>", desc = "oldfiles" },
 		  },
-   'nvim-telescope/telescope.nvim', tag = '0.1.8',
+   'nvim-telescope/telescope.nvim',
       dependencies = { 'nvim-lua/plenary.nvim' }
 
     }

@@ -11,5 +11,6 @@ if status is-interactive
     abbr -a gl git log --oneline --graph --decorate --all
 
     set -g fish_key_bindings fish_vi_key_bindings
+    set -gx PATH $HOME/.local/bin $PATH
 end
 

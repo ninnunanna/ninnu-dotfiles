@@ -47,7 +47,14 @@ return {
 				on_attach = on_attach,
 				settings = {
 					Lua = {
-						diagnostics = { globals = { "vim" } },
+						workspace = {
+							library = {
+								vim.api.nvim_get_runtime_file("", true), -- 保留 Neovim 自身库
+							},
+						},
+						diagnostics = {
+							globals = { "vim", "hl" }, -- 双重保险，仍然加上
+						},
 					},
 				},
 			})
