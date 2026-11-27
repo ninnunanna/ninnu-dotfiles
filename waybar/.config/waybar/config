@@ -50,6 +50,7 @@
         "format-icons": {
             "urgent": "",
             "focused": "",
+               "on-click": "hyprctl dispatch workspace {workspace}",
         }
     },
 
@@ -265,6 +266,7 @@
 
     "custom/cava": {
         "format": "{}",
+        "tooltip": false,
 	      "exec": "$HOME/.config/waybar/scripts/WaybarCava.sh",
     }
 
