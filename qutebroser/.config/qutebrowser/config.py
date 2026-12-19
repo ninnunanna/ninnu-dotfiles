@@ -14,6 +14,10 @@ c.url.searchengines = {
         "DEFAULT": "https://bing.com/?q={}"
         }
 
+# 默认首页 / 启动页面
+c.url.default_page = 'https://archlinux.org/'
+c.url.start_pages = ['https://archlinux.org/']
+
 c.editor.command = ["foot", "nivm", "{file}", "-c", "normal {line}G{column0}l"]
 
 # 将 j 键绑定为向下滚动 200 像素
@@ -22,6 +26,12 @@ config.bind("j", "scroll-px 0 200")
 config.bind("k", "scroll-px 0 -200")
 
 # c.content.javascript.enabled = False
+
+# 网站用 JS 读写剪贴板时不再弹「Allow xxx to read and write your clipboard?」
+# access = 允许读写剪贴板（不允许 JS 自行粘贴，要更宽松用 'access-paste'）
+# 若只想对个别站点放行，删掉这行并改为按域名设置，例如：
+#   config.set('content.javascript.clipboard', 'access', '*://chat.deepseek.com/*')
+c.content.javascript.clipboard = 'access'
 
 # 1. 标签页位置：靠左
 c.tabs.position = 'left'
