@@ -14,7 +14,7 @@ local home = os.getenv("HOME")
 -- hl.bind(mainMod .. " + " .. "ALT" .. " + " .. 3, hl.dsp.exec_cmd("hyprctl keyword general:layout master"))
 
 hl.bind(mainMod .. " + " .. "return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(terminal, { float = true, size = { 1200, 700 },}))
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(terminal, { float = true, size = { 1300, 800 },}))
 hl.bind(mainMod .. " + " .. "Q", hl.dsp.window.close())
 hl.bind("ALT + CTRL" .. " + " .. "E", hl.dsp.exit())
 hl.bind("ALT + CTRL" .. " + " .. "L", hl.dsp.exec_cmd("hyprlock"))
@@ -32,7 +32,6 @@ hl.bind(mainMod .. " + " .. "w", hl.dsp.exec_cmd("pkill wofi || " .. home .. "/.
 
 -- Change focus to another window
 -- Move focus with mainMod + arrow keys
-
 hl.bind(mainMod .. " + " .. "left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + " .. "right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + " .. "up", hl.dsp.focus({ direction = "up" }))
@@ -42,12 +41,6 @@ hl.bind(mainMod .. " + " .. "L", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + " .. "K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + " .. "J", hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + " .. "Tab", hl.dsp.window.cycle_next())
-
--- mod+Shift+vimkey 移动窗口
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "H", hl.dsp.layout("swapcol l"))
-hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "L", hl.dsp.layout("swapcol r"))
--- hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "J", { direction = "down" })
--- hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "K", { direction = "up" })
 
 -- Switch workspaces with mainMod + [0-9]
 hl.bind(mainMod .. " + " .. 1, hl.dsp.focus({ workspace = 1 }))
@@ -60,6 +53,29 @@ hl.bind(mainMod .. " + " .. 7, hl.dsp.focus({ workspace = 7 }))
 hl.bind(mainMod .. " + " .. 8, hl.dsp.focus({ workspace = 8 }))
 hl.bind(mainMod .. " + " .. 9, hl.dsp.focus({ workspace = 9 }))
 hl.bind(mainMod .. " + " .. 0, hl.dsp.focus({ workspace = 10 }))
+
+-- swap active window to a diretion with mainMod + SHIFT + hjkl/arrow
+-- hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "H", hl.dsp.layout("swapcol l"))
+-- hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "L", hl.dsp.layout("swapcol r"))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "k", hl.dsp.window.swap({ direction = "up" }))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "j", hl.dsp.window.swap({ direction = "down" }))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "h", hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "l", hl.dsp.window.swap({ direction = "right" }))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "UP", hl.dsp.window.swap({ direction = "up" }))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "DOWN", hl.dsp.window.swap({ direction = "down" }))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "LEFT", hl.dsp.window.swap({ direction = "left" }))
+hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "RIGHT", hl.dsp.window.swap({ direction = "right" }))
+
+
+-- Move active window to a diretion with ALT + SHIFT + hjkl/arrow
+hl.bind("ALT" .. " + " .. "SHIFT" .. " + " .. "k", hl.dsp.window.move({ direction = "up" }))
+hl.bind("ALT" .. " + " .. "SHIFT" .. " + " .. "j", hl.dsp.window.move({ direction = "down" }))
+hl.bind("ALT" .. " + " .. "SHIFT" .. " + " .. "h", hl.dsp.window.move({ direction = "left" }))
+hl.bind("ALT" .. " + " .. "SHIFT" .. " + " .. "l", hl.dsp.window.move({ direction = "right" }))
+hl.bind("ALT" .. " + " .. "SHIFT" .. " + " .. "UP", hl.dsp.window.move({ direction = "up" }))
+hl.bind("ALT" .. " + " .. "SHIFT" .. " + " .. "DOWN", hl.dsp.window.move({ direction = "down" }))
+hl.bind("ALT" .. " + " .. "SHIFT" .. " + " .. "LEFT", hl.dsp.window.move({ direction = "left" }))
+hl.bind("ALT" .. " + " .. "SHIFT" .. " + " .. "RIGHT", hl.dsp.window.move({ direction = "right" }))
 
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 1, hl.dsp.window.move({ workspace = 1 }))
@@ -78,6 +94,10 @@ hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -55, y = 0, relativ
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 55, y = 0, relative = true }))
 hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -38, relative = true }))
 hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = 38, relative = true }))
+hl.bind(mainMod .. " + CTRL + LEFT", hl.dsp.window.resize({ x = -55, y = 0, relative = true }))
+hl.bind(mainMod .. " + CTRL + RIGHT", hl.dsp.window.resize({ x = 55, y = 0, relative = true }))
+hl.bind(mainMod .. " + CTRL + UP", hl.dsp.window.resize({ x = 0, y = -38, relative = true }))
+hl.bind(mainMod .. " + CTRL + DOWN", hl.dsp.window.resize({ x = 0, y = 38, relative = true }))
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + " .. "S", hl.dsp.workspace.toggle_special("magic"))
