@@ -18,10 +18,13 @@ input {
 
     mouse {
         accel-profile "flat"
-        // niri 目前不支持按设备单独设置输入参数；这里套用 Hyprland 中
-        // epic-mouse-v1 的 sensitivity = -0.5。
-        accel-speed -0.5
     }
+}
+
+// ========== 光标 ==========
+cursor {
+    xcursor-theme "breeze_cursors"
+    xcursor-size 50
 }
 
 // ========== 环境变量 ==========
@@ -59,12 +62,6 @@ environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
 }
 
-// ========== 光标 ==========
-cursor {
-    xcursor-theme "BreezeX-Dark"
-    xcursor-size 50
-}
-
 // ========== 布局与外观 ==========
 layout {
     gaps 0
@@ -81,7 +78,7 @@ layout {
         off
     }
 
-    // Hyprland 关闭了阴影；niri 默认也是关闭。
+    // niri 默认关闭 shadow。
     // shadow { off; }
 }
 
@@ -90,24 +87,24 @@ layout {
 prefer-no-csd
 
 window-rule {
-    geometry-corner-radius 4
+    geometry-corner-radius 8
     clip-to-geometry true
 }
 
-// Hyprland 中 misc:direct_scanout = 0；关闭直接扫描输出以保持行为一致。
 debug {
     disable-direct-scanout
 }
 
 // ========== 启动应用 ==========
 spawn-sh-at-startup "pkill -x awww-daemon; exec awww-daemon"
-spawn-sh-at-startup "sleep 1; exec $HOME/.config/hypr/scripts/wallpaper.sh f"
-spawn-sh-at-startup "pkill -x waybar; exec waybar -c $HOME/.config/waybar/config-niri"
+spawn-sh-at-startup "sleep 1; exec $HOME/.config/scripts/wallpaper.sh b"
+spawn-sh-at-startup "pkill -x waybar; exec waybar"
 spawn-sh-at-startup "pkill -x swaync; exec swaync"
-spawn-sh-at-startup "pkill -x fcitx5; exec fcitx5 -d"
+spawn-sh-at-startup "exec fcitx5 --replace -d"
 spawn-sh-at-startup "exec wl-paste --watch cliphist store"
-spawn-sh-at-startup "exec mpv --no-video --volume=40 $HOME/Music/mac.mp3"
 spawn-sh-at-startup "pkill -x swayidle; exec swayidle -w"
+spawn-sh-at-startup "sleep 2; exec mpv --no-video --volume=40 $HOME/.config/scripts/mac.mp3"
+spawn-sh-at-startup "systemctl --user edit --full plasma-polkit-agent.service"
 
 // 不显示启动时的 “Important Hotkeys” 提示。
 hotkey-overlay {
@@ -115,46 +112,56 @@ hotkey-overlay {
 }
 
 // 截图保存路径（Hyprland 原先使用 hyprshot）。
-screenshot-path "~/Pictures/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshot_from_%Y-%m-%d_%H-%M-%S.png"
 
 // ========== 动画 ==========
 animations {
-    // Hyprland: animation = workspaces, 1, 4, OutCubic, slidevert。
-    workspace-switch {
-        duration-ms 250
-        curve "ease-out-cubic"
-    }
 
-    // Hyprland 全局使用 Spring1：stiffness 200 / dampening 20 / mass 1，
-    // 对应阻尼比 20 / (2 * sqrt(200)) ≈ 0.7071。
+    slowdown 1
+
+    workspace-switch {
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
+    }
     window-open {
-        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
     }
     window-close {
-        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
-    }
-    horizontal-view-movement {
-        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
     }
     window-movement {
-        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
     }
     window-resize {
-        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
+    }
+    config-notification-open-close {
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
+    }
+    exit-confirmation-open-close {
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
+    }
+    screenshot-ui-open {
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
+    }
+    recent-windows-close {
+        spring stiffness=430 damping-ratio=0.85 epsilon=0.0001
     }
 }
 
 // ========== 窗口规则 ==========
-// pavucontrol：浮动 1200x800，位于右上角（右边距 2，顶部 36）。
+// pavucontrol：浮动 1200x800，位于右上角（右边距 0，顶部 0）。
 window-rule {
     match app-id=r#"^(org\.pulseaudio\.)?pavucontrol$"#
     open-floating true
     default-column-width { fixed 1200; }
     default-window-height { fixed 800; }
-    default-floating-position x=2 y=36 relative-to="top-right"
+    default-floating-position x=0 y=0 relative-to="top-right"
 }
 
-// Hyprland 的 Super+F：浮动终端 1300x800。通过独立 app-id 区分普通 foot。
+//  Super+F：浮动终端 1300x800。通过独立 app-id 区分普通 foot。
 window-rule {
     match app-id=r#"^floating-foot$"#
     open-floating true
@@ -163,10 +170,15 @@ window-rule {
 }
 
 // Hyprland 中 hyprland-run 的浮动规则（niri 下若使用该工具也可生效）。
-window-rule {
-    match app-id=r#"^hyprland-run$"#
-    open-floating true
-    default-floating-position x=20 y=120 relative-to="bottom-left"
+// window-rule {
+//     match app-id=r#"^hyprland-run$"#
+//     open-floating true
+//     default-floating-position x=20 y=120 relative-to="bottom-left"
+// }
+
+// 在桌面概览中使工作区大小为正常的0.7。
+overview {
+    zoom 0.7
 }
 
 // ========== 按键绑定 ==========
@@ -178,13 +190,13 @@ binds {
     Ctrl+Alt+E { quit; }
     Ctrl+Alt+L { spawn "swaylock" "-f"; }
     Alt+Space { toggle-window-floating; }
-    Mod+Space { fullscreen-window; }
+    Ctrl+Space { fullscreen-window; }
 
     // 启动器与工具
     Mod+D { spawn-sh "pkill wofi || wofi --show drun"; }
     Mod+R { spawn-sh "pkill wofi || wofi --show run"; }
     Mod+P { spawn-sh "pkill wofi || cliphist list | wofi -S dmenu | cliphist decode | wl-copy"; }
-    Mod+W { spawn-sh "pkill wofi || $HOME/.config/hypr/scripts/wallpaper.sh"; }
+    Mod+W { spawn-sh "pkill wofi || bash $HOME/.config/scripts/wallpaper.sh"; }
 
     // 截图（使用 niri 自带截图界面）
     Mod+Print { screenshot; }
@@ -258,6 +270,7 @@ binds {
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
 
-    // Hyprland 的 special workspace（Super+S / Super+Shift+S）在 niri 中没有等价功能，故省略。
-    // Hyprland 的 Super+鼠标左/右键拖拽移动/缩放由 niri 原生手势处理，不覆盖。
+    // overview
+    Mod+Space { toggle-overview; }
+
 }
