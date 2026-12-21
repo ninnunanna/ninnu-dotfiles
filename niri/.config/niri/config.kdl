@@ -193,9 +193,9 @@ binds {
     Ctrl+Space { fullscreen-window; }
 
     // 启动器与工具
-    Mod+D { spawn-sh "pkill wofi || wofi --show drun"; }
-    Mod+R { spawn-sh "pkill wofi || wofi --show run"; }
-    Mod+P { spawn-sh "pkill wofi || cliphist list | wofi -S dmenu | cliphist decode | wl-copy"; }
+    Mod+D { spawn-sh "pkill wofi || wofi -n --show drun --width 1100 --height 580"; }
+    Mod+R { spawn-sh "pkill wofi || wofi -n --show run --width 1100 --height 580"; }
+    Mod+P { spawn-sh "pkill wofi || cliphist list | wofi -n --width 1100 --height 580 -S dmenu | cliphist decode | wl-copy"; }
     Mod+W { spawn-sh "pkill wofi || bash $HOME/.config/scripts/wallpaper.sh"; }
 
     // 截图（使用 niri 自带截图界面）

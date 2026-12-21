@@ -28,7 +28,7 @@ hl.bind(
 	mainMod .. " + " .. "P",
 	hl.dsp.exec_cmd("pkill wofi || cliphist list| wofi -S dmenu| cliphist decode| wl-copy")
 )
-hl.bind(mainMod .. " + " .. "w", hl.dsp.exec_cmd("pkill wofi || " .. home .. "/.config/scripts/wallpaper.sh"))
+hl.bind(mainMod .. " + " .. "w", hl.dsp.exec_cmd("pkill wofi || " .. home .. "/.config/hypr/scripts/wallpaper.sh"))
 
 -- Change focus to another window
 -- Move focus with mainMod + arrow keys
