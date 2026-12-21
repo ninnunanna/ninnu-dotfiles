@@ -1,0 +1,263 @@
+// niri 配置：按照现有的 Hyprland 配置迁移
+// KDL 格式：https://kdl.dev
+// 参考：https://niri-wm.github.io/niri/Configuration:-Introduction
+
+// ========== 输入设备 ==========
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+        accel-profile "flat"
+    }
+
+    mouse {
+        accel-profile "flat"
+        // niri 目前不支持按设备单独设置输入参数；这里套用 Hyprland 中
+        // epic-mouse-v1 的 sensitivity = -0.5。
+        accel-speed -0.5
+    }
+}
+
+// ========== 环境变量 ==========
+environment {
+    LANG "zh_CN.UTF-8"
+
+    XMODIFIERS "@im=fcitx"
+    XIM "fcitx"
+    XIM_PROGRAM "fcitx"
+    INPUT_METHOD "fcitx"
+    QT_IM_MODULE "fcitx"
+    GLFW_IM_MODULE "ibus"
+
+    GDK_BACKEND "wayland,x11,*"
+    QT_QPA_PLATFORM "wayland;xcb"
+    CLUTTER_BACKEND "wayland"
+
+    XDG_MENU_PREFIX "arch-"
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_DESKTOP "niri"
+    XDG_SESSION_TYPE "wayland"
+
+    QT_AUTO_SCREEN_SCALE_FACTOR "1"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    QT_QUICK_CONTROLS_STYLE "org.hyprland.style"
+
+    GDK_SCALE "1"
+    QT_SCALE_FACTOR "1"
+
+    XCURSOR_THEME "BreezeX-Dark"
+    XCURSOR_SIZE "50"
+
+    MOZ_ENABLE_WAYLAND "1"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+}
+
+// ========== 光标 ==========
+cursor {
+    xcursor-theme "BreezeX-Dark"
+    xcursor-size 50
+}
+
+// ========== 布局与外观 ==========
+layout {
+    gaps 0
+
+    // Hyprland: general:border_size = 2，active 渐变 #33ccffee -> #00ff99ee，inactive #595959aa。
+    border {
+        width 2
+        active-gradient from="#33ccffee" to="#00ff99ee" angle=45
+        inactive-color "#595959aa"
+    }
+
+    // Hyprland 没有单独的 focus ring，窗口边框即焦点提示。
+    focus-ring {
+        off
+    }
+
+    // Hyprland 关闭了阴影；niri 默认也是关闭。
+    // shadow { off; }
+}
+
+// Hyprland: decoration:rounding = 4。
+// 同时让客户端尽量省略 CSD，行为更接近 Hyprland 的 SSD。
+prefer-no-csd
+
+window-rule {
+    geometry-corner-radius 4
+    clip-to-geometry true
+}
+
+// Hyprland 中 misc:direct_scanout = 0；关闭直接扫描输出以保持行为一致。
+debug {
+    disable-direct-scanout
+}
+
+// ========== 启动应用 ==========
+spawn-sh-at-startup "pkill -x awww-daemon; exec awww-daemon"
+spawn-sh-at-startup "sleep 1; exec $HOME/.config/hypr/scripts/wallpaper.sh f"
+spawn-sh-at-startup "pkill -x waybar; exec waybar -c $HOME/.config/waybar/config-niri"
+spawn-sh-at-startup "pkill -x swaync; exec swaync"
+spawn-sh-at-startup "pkill -x fcitx5; exec fcitx5 -d"
+spawn-sh-at-startup "exec wl-paste --watch cliphist store"
+spawn-sh-at-startup "exec mpv --no-video --volume=40 $HOME/Music/mac.mp3"
+spawn-sh-at-startup "pkill -x swayidle; exec swayidle -w"
+
+// 不显示启动时的 “Important Hotkeys” 提示。
+hotkey-overlay {
+    skip-at-startup
+}
+
+// 截图保存路径（Hyprland 原先使用 hyprshot）。
+screenshot-path "~/Pictures/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// ========== 动画 ==========
+animations {
+    // Hyprland: animation = workspaces, 1, 4, OutCubic, slidevert。
+    workspace-switch {
+        duration-ms 250
+        curve "ease-out-cubic"
+    }
+
+    // Hyprland 全局使用 Spring1：stiffness 200 / dampening 20 / mass 1，
+    // 对应阻尼比 20 / (2 * sqrt(200)) ≈ 0.7071。
+    window-open {
+        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+    }
+    window-close {
+        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+    }
+    window-movement {
+        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+    }
+    window-resize {
+        spring stiffness=200 damping-ratio=0.7071 epsilon=0.0001
+    }
+}
+
+// ========== 窗口规则 ==========
+// pavucontrol：浮动 1200x800，位于右上角（右边距 2，顶部 36）。
+window-rule {
+    match app-id=r#"^(org\.pulseaudio\.)?pavucontrol$"#
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+    default-floating-position x=2 y=36 relative-to="top-right"
+}
+
+// Hyprland 的 Super+F：浮动终端 1300x800。通过独立 app-id 区分普通 foot。
+window-rule {
+    match app-id=r#"^floating-foot$"#
+    open-floating true
+    default-column-width { fixed 1300; }
+    default-window-height { fixed 800; }
+}
+
+// Hyprland 中 hyprland-run 的浮动规则（niri 下若使用该工具也可生效）。
+window-rule {
+    match app-id=r#"^hyprland-run$"#
+    open-floating true
+    default-floating-position x=20 y=120 relative-to="bottom-left"
+}
+
+// ========== 按键绑定 ==========
+binds {
+    // 终端与窗口操作
+    Mod+Return { spawn "foot"; }
+    Mod+F { spawn "foot" "--app-id=floating-foot" "--title=floating"; }
+    Mod+Q { close-window; }
+    Ctrl+Alt+E { quit; }
+    Ctrl+Alt+L { spawn "swaylock" "-f"; }
+    Alt+Space { toggle-window-floating; }
+    Mod+Space { fullscreen-window; }
+
+    // 启动器与工具
+    Mod+D { spawn-sh "pkill wofi || wofi --show drun"; }
+    Mod+R { spawn-sh "pkill wofi || wofi --show run"; }
+    Mod+P { spawn-sh "pkill wofi || cliphist list | wofi -S dmenu | cliphist decode | wl-copy"; }
+    Mod+W { spawn-sh "pkill wofi || $HOME/.config/hypr/scripts/wallpaper.sh"; }
+
+    // 截图（使用 niri 自带截图界面）
+    Mod+Print { screenshot; }
+    Mod+Shift+P { screenshot; }
+
+    // 焦点
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-window-up; }
+    Mod+Down { focus-window-down; }
+    Mod+H { focus-column-left; }
+    Mod+L { focus-column-right; }
+    Mod+K { focus-window-up; }
+    Mod+J { focus-window-down; }
+    Mod+Tab { focus-window-previous; }
+
+    // 工作区切换
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+
+    // 交换/移动窗口
+    Mod+Shift+H { swap-window-left; }
+    Mod+Shift+L { swap-window-right; }
+    Mod+Shift+K { move-window-up; }
+    Mod+Shift+J { move-window-down; }
+    Mod+Shift+Left { swap-window-left; }
+    Mod+Shift+Right { swap-window-right; }
+    Mod+Shift+Up { move-window-up; }
+    Mod+Shift+Down { move-window-down; }
+
+    Alt+Shift+H { move-column-left; }
+    Alt+Shift+L { move-column-right; }
+    Alt+Shift+K { move-window-up; }
+    Alt+Shift+J { move-window-down; }
+    Alt+Shift+Left { move-column-left; }
+    Alt+Shift+Right { move-column-right; }
+    Alt+Shift+Up { move-window-up; }
+    Alt+Shift+Down { move-window-down; }
+
+    // 移动窗口到工作区
+    Mod+Shift+1 { move-window-to-workspace 1; }
+    Mod+Shift+2 { move-window-to-workspace 2; }
+    Mod+Shift+3 { move-window-to-workspace 3; }
+    Mod+Shift+4 { move-window-to-workspace 4; }
+    Mod+Shift+5 { move-window-to-workspace 5; }
+    Mod+Shift+6 { move-window-to-workspace 6; }
+    Mod+Shift+7 { move-window-to-workspace 7; }
+    Mod+Shift+8 { move-window-to-workspace 8; }
+    Mod+Shift+9 { move-window-to-workspace 9; }
+    Mod+Shift+0 { move-window-to-workspace 10; }
+
+    // 键盘调整大小
+    Mod+Ctrl+H { set-column-width "-55"; }
+    Mod+Ctrl+L { set-column-width "+55"; }
+    Mod+Ctrl+K { set-window-height "-38"; }
+    Mod+Ctrl+J { set-window-height "+38"; }
+    Mod+Ctrl+Left { set-column-width "-55"; }
+    Mod+Ctrl+Right { set-column-width "+55"; }
+    Mod+Ctrl+Up { set-window-height "-38"; }
+    Mod+Ctrl+Down { set-window-height "+38"; }
+
+    // 滚轮切换工作区
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+
+    // Hyprland 的 special workspace（Super+S / Super+Shift+S）在 niri 中没有等价功能，故省略。
+    // Hyprland 的 Super+鼠标左/右键拖拽移动/缩放由 niri 原生手势处理，不覆盖。
+}

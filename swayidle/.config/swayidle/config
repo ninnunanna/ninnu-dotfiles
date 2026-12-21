@@ -1,0 +1,21 @@
+# niri 的空闲管理配置（由 `swayidle -w` 自动读取）。
+# 时间单位：秒。
+
+# 100s：降低亮度，先保存原亮度。
+timeout 100 'brightnessctl -s set 10' resume 'brightnessctl -r'
+
+# 1200s：锁定屏幕。
+timeout 1200 'swaylock -f'
+
+# 1300s：关闭显示器；有活动时重新打开。
+timeout 1300 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors'
+
+# 1500s：挂起。
+timeout 1500 'systemctl suspend'
+
+# 睡眠前锁屏；从睡眠恢复后打开显示器（避免需要按两次键）。
+before-sleep 'swaylock -f'
+after-resume 'niri msg action power-on-monitors'
+
+# 响应 logind 的锁屏请求（例如 loginctl lock-session）。
+lock 'swaylock -f'
