@@ -30,7 +30,7 @@ if [ $1 ]; then
   fi
 else
   # 通过Wofi选择模式
-  mode=$(printf "fixed\nrandom\nbing\nvideo" | wofi -n --width 1000 --height 580 -d -p "选择壁纸模式:")
+  mode=$(printf "fixed\nrandom\nbing\nvideo" | wofi -d -p "选择壁纸模式:")
 fi
 
 config_file="/tmp/swayimg_wallpaper_choose_config"

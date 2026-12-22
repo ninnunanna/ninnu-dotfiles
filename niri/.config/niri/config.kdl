@@ -91,13 +91,18 @@ window-rule {
     clip-to-geometry true
 }
 
+window-rule {
+    match app-id="qutebrowser"
+    open-maximized true
+}
+
 debug {
     disable-direct-scanout
 }
 
 // ========== 启动应用 ==========
 spawn-sh-at-startup "pkill -x awww-daemon; exec awww-daemon"
-spawn-sh-at-startup "sleep 1; exec $HOME/.config/scripts/wallpaper.sh b"
+spawn-sh-at-startup "sleep 1; exec $HOME/.config/scripts/wallpaper-niri.sh b"
 spawn-sh-at-startup "pkill -x waybar; exec waybar"
 spawn-sh-at-startup "pkill -x swaync; exec swaync"
 spawn-sh-at-startup "exec fcitx5 --replace -d"
