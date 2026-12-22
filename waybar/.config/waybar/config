@@ -26,10 +26,10 @@
 
     "modules-right": [
         "clock",
+        "network",
         "tray",
         // "mpd",
         // "idle_inhibitor",
-        // "network",
         // "power-profiles-daemon",
         "cpu",
         "memory",
@@ -197,9 +197,10 @@
 
 
     "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "interface": "enp3s0", // (Optional) To force the use of this interface
+        "interval": 2,
         "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} ",
+        "format-ethernet": "{bandwidthDownBytesCompact} ↓ {bandwidthUpBytesCompact} ↑",
         "tooltip-format": "{ifname} via {gwaddr} ",
         "format-linked": "{ifname} (No IP) ",
         "format-disconnected": "Disconnected ⚠",

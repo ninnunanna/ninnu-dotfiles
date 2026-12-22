@@ -13,7 +13,7 @@ hl.env("LANG", "zh_CN.UTF-8")
 hl.env("XIM", "fcitx")
 hl.env("XIM_PROGRAM", "fcitx")
 hl.env("INPUT_METHOD", "fcitx")
--- env = GTK_IM_MODULE,fcitx
+-- hl.env("GTK_IM_MODULE", "fcitx")   GTK 应用建议注释
 hl.env("QT_IM_MODULE", "fcitx")
 hl.env("XMODIFIERS", "@im=fcitx")
 hl.env("GLFW_IM_MODULE", "ibus")
