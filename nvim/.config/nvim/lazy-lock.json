@@ -13,7 +13,7 @@
   "nvim-cmp": { "branch": "main", "commit": "fe29aba4117227a6df637bc41e4b4fb4e98864a0" },
   "nvim-lspconfig": { "branch": "master", "commit": "69e09c3172550c5c345ebdde6e57e9967733c0d9" },
   "nvim-tree.lua": { "branch": "master", "commit": "d0b8d652d3a776a29b09f9c14f87717e455c52f6" },
-  "nvim-treesitter": { "branch": "main", "commit": "ac130d8d0b6bbcd7e1bb77c350790739557b224b" },
+  "nvim-treesitter": { "branch": "main", "commit": "7691d6af4e970f33c80369e25bd151c62b21d04d" },
   "nvim-web-devicons": { "branch": "master", "commit": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "telescope.nvim": { "branch": "master", "commit": "1e1bab730218eaf97fce743be3f56e51075928ac" }

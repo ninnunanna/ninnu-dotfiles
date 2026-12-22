@@ -1,4 +1,5 @@
-# 背景：由 hyprlock 的背景图提前模糊、压暗得到（标准 swaylock 不带模糊）。
+# ~/.config/swaylock/config
+# 背景：图片自带模糊，已经调暗
 image=$HOME/.config/swaylock/background.jpg
 scaling=fill
 color=000000
@@ -6,17 +7,17 @@ color=000000
 # 字体与指示器
 font=Noto Sans CJK SC
 font-size=24
-indicator-radius=60
-indicator-thickness=3
+indicator-radius=80
+indicator-thickness=13
 indicator-idle-visible
 show-failed-attempts
 
 # 配色：沿用 hyprlock.conf 的半透明白色输入框，以及 Hyprland 的蓝绿主题色。
 inside-color=#ffffff1a
 inside-clear-color=#ffffff1a
-inside-ver-color=#00ff9933
+inside-ver-color=#00ff9922
 inside-wrong-color=#ff555533
-inside-caps-lock-color=#ffaa0033
+inside-caps-lock-color=#ffaa0022
 line-color=#ffffff00
 line-clear-color=#ffffff00
 line-ver-color=#ffffff00
@@ -33,7 +34,7 @@ text-clear-color=#ffffffb3
 text-ver-color=#ffffffdd
 text-wrong-color=#ff8888dd
 text-caps-lock-color=#ffcc66dd
-key-hl-color=#33ccffaa
-bs-hl-color=#ff5555aa
+key-hl-color=#44eeffbb
+bs-hl-color=#5588bbaa
 caps-lock-key-hl-color=#ffaa00aa
 caps-lock-bs-hl-color=#ff5555aa
