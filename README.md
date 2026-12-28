@@ -14,8 +14,3 @@
 |输入法|fcitx5 fcitx5-chinese-addons|
 |音频服务器|pipewire|
 |...|...|
-
-#### 作者
-作者只是一个普通高中生，能力非常有限  
-所在团队: aleph team  
-邮箱：RectifierBridge@126.com

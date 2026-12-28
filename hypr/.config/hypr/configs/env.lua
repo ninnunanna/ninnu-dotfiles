@@ -9,6 +9,8 @@
 --language
 hl.env("LANG", "zh_CN.UTF-8")
 
+-- editor
+hl.env("EDITOR", "nvim")
 --fcitx5
 hl.env("XIM", "fcitx")
 hl.env("XIM_PROGRAM", "fcitx")

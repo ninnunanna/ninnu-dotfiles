@@ -6,7 +6,5 @@
 
 config_version: 2
 settings:
-  content.javascript.clipboard:
-    http://127.0.0.1:3080: access-paste
-  content.register_protocol_handler:
-    https://outlook.live.com?mailtouri=%25s: true
+  content.mouse_lock:
+    https://www.freedidi.com: true
